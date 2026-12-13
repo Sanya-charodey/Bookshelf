@@ -3,7 +3,7 @@
 
         <div class="sidebar__wrap-btn">
             <RouterLink v-if="authStore.isAuthenticated" to="/shelf" class="sidebar__my-book">Мои книги</RouterLink>
-            <form class="sidebar__search" @submit.prevent>
+            <form class="sidebar__search" @submit.prevent="onSubmit">
                 <input class="sidebar__input" type="search" placeholder="Поиск" v-model="store.searchQuery"
                     @input="onSearch">
             </form>
@@ -42,10 +42,12 @@
 import { useAuthStore } from '@/stores/auth';
 import { useBookStore } from '@/stores/books';
 import { useGenreStore, GENRES } from '@/stores/genres';
+import { useUiStore } from '@/stores/ui';
 
 const authStore = useAuthStore()
 const store = useBookStore()
 const genreStore = useGenreStore()
+const ui = useUiStore()
 
 let debounceTimer: ReturnType<typeof setTimeout>
 
@@ -54,6 +56,12 @@ const onSearch = () => {
     debounceTimer = setTimeout(async () => {
         await store.fetchSearchBooks()
     }, 500)
+}
+
+const onSubmit = async () => {
+    clearTimeout(debounceTimer)
+    await store.fetchSearchBooks()
+    ui.closeSidebar()
 }
 </script>
 
