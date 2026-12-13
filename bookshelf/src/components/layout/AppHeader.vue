@@ -13,7 +13,7 @@
                     <IconClose v-if="ui.isSidebarOpen" class="burger__icon" />
                     <IconBurger v-else class="burger__icon" />
                 </button>
-                <div class="logo">
+                <div class="logo header-logo">
                     <router-link to="/" class="logo-link">
                         <Applogo />
                     </router-link>
@@ -86,6 +86,10 @@ const ui = useUiStore()
     .burger {
         display: inline-flex;
     }
+
+    .header-logo :deep(svg) {
+        display: none;
+    }
 }
 
 .btn-wrap {
@@ -124,6 +128,24 @@ const ui = useUiStore()
         border-color: $color-primary;
         color: $color-primary;
         background: $hover-bg-subtle;
+    }
+}
+
+@media (max-width: 424px) {
+    .header-left {
+        gap: 5px;
+    }
+
+    .btn-wrap {
+        gap: 10px;
+    }
+
+    .header-logo :deep(svg) {
+        display: block;
+    }
+
+    .header-logo :deep(.logo-text) {
+        display: none;
     }
 }
 </style>
