@@ -82,6 +82,7 @@ const onSearch = () => {
 }
 
 .sidebar__genre {
+    position: relative;
     display: block;
     padding: $spacing-xs $spacing-base;
     border: 1px solid $color-border;
