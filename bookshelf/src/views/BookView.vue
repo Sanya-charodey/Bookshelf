@@ -401,4 +401,10 @@ onUnmounted(() => {
 .status-dropdown__login:hover {
     background: $color-link-hover;
 }
+
+@media (max-width: 767px) {
+    .book {
+        flex-direction: column;
+    }
+}
 </style>
